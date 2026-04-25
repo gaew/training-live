@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="live-layout">
+  <div class="live-slide-area card shadow-sm">
+    <div class="card-body position-relative">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="h4 mb-0">{{ room.title }}</h1>
+        <div id="pageInfo">หน้า {{ room.current_page }} / {{ room.page_count }}</div>
+      </div>
+      <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+      <div id="reactionLayer" class="reaction-layer"></div>
+    </div>
+  </div>
+  <div class="live-comments card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5">ความคิดเห็นสด</h2>
+      <div id="commentList" class="comment-list"></div>
+    </div>
+  </div>
+</div>
+<script>
+  window.APP_CONFIG = {
+    slug: '{{ room.slug }}',
+    token: '{{ room.screen_token }}',
+    pdfUrl: '{{ url_for('main.pdf_file', slug=room.slug) }}',
+    currentPage: {{ room.current_page }},
+    pageCount: {{ room.page_count }},
+    role: 'live'
+  };
+</script>
+<script type="module" src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

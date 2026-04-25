@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ room.title }}</h1>
+    <div class="text-muted">{{ room.page_count }} หน้า | หน้า current: {{ room.current_page }}</div>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('main.create_session') }}">สร้างใหม่</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5">ลิงก์ใช้งาน</h2>
+        {% for name, link in links.items() %}
+        <div class="mb-3 p-3 border rounded bg-light-subtle">
+          <div class="fw-semibold text-capitalize">{{ name }}</div>
+          <div><a href="{{ link }}" target="_blank">{{ link }}</a></div>
+          <img class="mt-2 qr-preview" src="{{ url_for('main.qr') }}?data={{ link|urlencode }}" alt="QR {{ name }}">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5">สรุป Reaction</h2>
+        {% for emoji, count in reaction_counts.items() %}
+          <div class="d-flex justify-content-between border-bottom py-2"><span>{{ emoji }}</span><strong>{{ count }}</strong></div>
+        {% else %}
+          <p class="text-muted mb-0">ยังไม่มี reaction</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Comment ล่าสุด</h2>
+        {% for c in recent_comments %}
+          <div class="border-bottom py-2">
+            <div class="small text-muted">{{ c.nickname or 'ผู้เข้าร่วม' }}</div>
+            <div>{{ c.message }}</div>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">ยังไม่มี comment</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

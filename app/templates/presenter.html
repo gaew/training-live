@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h1 class="h4 mb-0">หน้าวิทยากร</h1>
+          <div><span id="pageInfo">หน้า {{ room.current_page }} / {{ room.page_count }}</span></div>
+        </div>
+        <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-outline-secondary" id="prevBtn">ก่อนหน้า</button>
+          <button class="btn btn-primary" id="nextBtn">ถัดไป</button>
+          <input type="number" min="1" max="{{ room.page_count }}" id="jumpPage" class="form-control page-jump" value="{{ room.current_page }}">
+          <button class="btn btn-outline-primary" id="jumpBtn">ไปหน้า</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">ลิงก์ด่วน</h2>
+        <div class="mb-2"><a target="_blank" href="{{ url_for('main.live_view', token=room.screen_token) }}">เปิดจอ Live Screen</a></div>
+        <div class="mb-3"><a target="_blank" href="{{ url_for('main.audience_view', token=room.audience_token) }}">เปิดหน้าผู้เข้าร่วม</a></div>
+        <img class="qr-preview" src="{{ url_for('main.qr') }}?data={{ (config['BASE_URL'] ~ url_for('main.audience_view', token=room.audience_token))|urlencode }}">
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.APP_CONFIG = {
+    slug: '{{ room.slug }}',
+    token: '{{ room.presenter_token }}',
+    pdfUrl: '{{ url_for('main.pdf_file', slug=room.slug) }}',
+    currentPage: {{ room.current_page }},
+    pageCount: {{ room.page_count }},
+    role: 'presenter'
+  };
+</script>
+<script type="module" src="{{ url_for('static', filename='js/presenter.js') }}"></script>
+{% endblock %}

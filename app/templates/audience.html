@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h1 class="h4 mb-0">หน้าผู้เข้าร่วม</h1>
+          <div id="pageInfo">หน้า {{ room.current_page }} / {{ room.page_count }}</div>
+        </div>
+        <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h5">ส่งอารมณ์</h2>
+        <div class="d-flex flex-wrap gap-2">
+          {% for r in reactions %}
+          <button class="btn btn-light reaction-btn" data-reaction="{{ r }}">{{ r }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">ส่งความคิดเห็น</h2>
+        <div class="mb-2"><input id="nickname" class="form-control" placeholder="ชื่อเล่น (ไม่บังคับ)"></div>
+        <div class="mb-2"><textarea id="commentText" class="form-control" rows="4" maxlength="400" placeholder="พิมพ์ความคิดเห็นสั้น ๆ"></textarea></div>
+        <button class="btn btn-primary w-100" id="sendCommentBtn">ส่งความคิดเห็น</button>
+        <div class="small text-muted mt-2">คอมเมนต์จะขึ้นบนจอหลักทันทีใน MVP นี้</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.APP_CONFIG = {
+    slug: '{{ room.slug }}',
+    token: '{{ room.audience_token }}',
+    pdfUrl: '{{ url_for('main.pdf_file', slug=room.slug) }}',
+    currentPage: {{ room.current_page }},
+    pageCount: {{ room.page_count }},
+    role: 'audience'
+  };
+</script>
+<script type="module" src="{{ url_for('static', filename='js/audience.js') }}"></script>
+{% endblock %}

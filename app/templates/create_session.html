@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">สร้าง Session ใหม่</h1>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">หัวข้ออบรม / งานนำเสนอ</label>
+            <input type="text" name="title" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">อัปโหลดไฟล์ PDF</label>
+            <input type="file" name="pdf" accept="application/pdf" class="form-control" required>
+          </div>
+          <button class="btn btn-success">สร้าง Session</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

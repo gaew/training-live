@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4">Moderate Comments: {{ room.title }}</h1>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>เวลา</th><th>ชื่อ</th><th>ข้อความ</th><th>สถานะ</th><th></th></tr></thead>
+        <tbody>
+          {% for c in comments %}
+          <tr data-comment-id="{{ c.id }}">
+            <td>{{ c.created_at.strftime('%H:%M:%S') }}</td>
+            <td>{{ c.nickname or 'ผู้เข้าร่วม' }}</td>
+            <td>{{ c.message }}</td>
+            <td class="status-cell">{{ 'แสดง' if c.is_visible else 'ซ่อน' }}</td>
+            <td><button class="btn btn-sm btn-outline-secondary toggle-comment-btn">สลับ</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  window.MODERATE_URL_BASE = '/api/comment/';
+</script>
+<script src="{{ url_for('static', filename='js/moderate.js') }}"></script>
+{% endblock %}

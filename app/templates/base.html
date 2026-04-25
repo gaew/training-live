@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'Presentation Live MVP' }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.3.136/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('main.index') }}">Presentation Live MVP</a>
+    <div class="ms-auto d-flex gap-2">
+      {% if session.get('is_admin') %}
+      <a class="btn btn-sm btn-outline-light" href="{{ url_for('main.create_session') }}">สร้าง Session</a>
+      <a class="btn btn-sm btn-warning" href="{{ url_for('main.admin_logout') }}">ออกจากระบบ</a>
+      {% else %}
+      <a class="btn btn-sm btn-outline-light" href="{{ url_for('main.admin_login') }}">Admin</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<div class="container pb-4">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
